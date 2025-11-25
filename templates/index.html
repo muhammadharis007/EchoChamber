@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChronoChat: Historical Simulation</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="chat-window">
+        <header class="chat-header">
+          <img
+            src="{{ url_for('static', filename=group_icon) }}"
+            alt="Group Icon"
+            class="pfp"
+          />
+          <div class="chat-info">
+            <h2>Time Travelers Chat</h2>
+            <p>{{ participant_names }}</p>
+          </div>
+        </header>
+
+        <!-- DYNAMIC CONTROLS -->
+        <div class="scenario-controls">
+          <select id="scenario-select">
+            {% for key, description in scenarios.items() %}
+            <option value="{{ key }}">{{ key|replace('_', ' ')|title }}</option>
+            {% endfor %}
+          </select>
+          <button id="start-btn">▶ Simulate</button>
+          <button id="stop-btn" style="display: none">⏹ Stop</button>
+          <button id="clear-btn">🗑 Clear</button>
+        </div>
+
+        <main class="chat-body" id="chat-body">
+          <!-- Messages inject here -->
+        </main>
+
+        <footer class="chat-footer">
+          <div class="typing-indicator" id="typing-indicator">
+            Select a scenario to begin history...
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

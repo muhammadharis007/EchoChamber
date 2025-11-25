@@ -1,0 +1,255 @@
+body {
+  background-color: #e5ddd5;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  height: 95vh;
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-header {
+  background-color: #075e54;
+  color: white;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+}
+
+.pfp {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.chat-info h2 {
+  margin: 0;
+  font-size: 1.1em;
+}
+
+.chat-info p {
+  margin: 0;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-image: url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png");
+  background-repeat: repeat;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 15px;
+  max-width: 70%;
+}
+
+.message-bubble {
+  padding: 8px 12px;
+  border-radius: 7px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.message.sent {
+  margin-left: auto;
+}
+
+.message.received {
+  margin-right: auto;
+}
+
+.message.sent .message-bubble {
+  background-color: #dcf8c6;
+}
+
+.message.received .message-bubble {
+  background-color: #ffffff;
+}
+
+.message .sender-name {
+  font-weight: bold;
+  color: #075e54;
+  margin-bottom: 3px;
+  font-size: 0.9em;
+}
+
+.message-text {
+  font-size: 1em;
+}
+
+.chat-footer {
+  padding: 10px;
+  background-color: #f0f0f0;
+  color: #999;
+  font-style: italic;
+  text-align: center;
+  height: 20px;
+}
+
+/* Add these styles for the control buttons */
+.chat-header .controls {
+  margin-left: auto;
+}
+
+.chat-header .controls button {
+  background-color: #128c7e;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* Add these styles for generated images */
+.image-container {
+  max-width: 100%;
+  margin-bottom: 5px;
+}
+
+.image-container img {
+  max-width: 100%;
+  border-radius: 5px;
+  display: block;
+}
+
+/* Styling for the profile picture within a message */
+.message-pfp {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  margin-right: 10px;
+  align-self: flex-start; /* Aligns PFP to the top of the message bubble */
+}
+
+/* Ensure the message bubble is next to the PFP */
+.message.received {
+  display: flex;
+  align-items: flex-start; /* Align items to the top */
+}
+
+/* Adjust sender name color for better visibility */
+.message.received .sender-name {
+  color: #005c4b; /* A slightly different shade for received messages */
+}
+
+/* New styles for the scenario control bar */
+.scenario-controls {
+  display: flex;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #ddd;
+  gap: 10px;
+}
+
+.scenario-controls select {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.scenario-controls button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+#start-btn {
+  background-color: #075e54;
+}
+#stop-btn {
+  background-color: #d9534f;
+}
+#clear-btn {
+  background-color: #5bc0de;
+}
+
+/* Make the container float a bit more elegantly */
+.container {
+  width: 100%;
+  max-width: 900px; /* Slightly wider */
+  height: 90vh;
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px; /* Softer corners */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Deeper shadow */
+  overflow: hidden; /* Clips the child elements to the border radius */
+}
+
+/* Modern Control Bar */
+.scenario-controls {
+  display: flex;
+  padding: 15px;
+  background-color: #f7f7f7;
+  border-bottom: 1px solid #e0e0e0;
+  gap: 10px;
+  align-items: center;
+}
+
+.scenario-controls select {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px; /* Rounded pill shape */
+  background-color: white;
+  font-family: inherit;
+  font-size: 0.9em;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Button Styling - sleek and modern */
+.scenario-controls button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s;
+}
+
+.scenario-controls button:active {
+  transform: scale(0.96);
+}
+
+#start-btn {
+  background-color: #075e54;
+  color: white;
+}
+
+#stop-btn {
+  background-color: #d32f2f;
+  color: white;
+}
+
+#clear-btn {
+  background-color: #ece5dd;
+  color: #4a4a4a;
+}
